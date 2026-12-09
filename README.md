@@ -77,6 +77,15 @@ I enjoy building web services end to end — from the database to the UI, and al
 
 <br>
 
+## 📊 Top Languages
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+  <img src="./profile/top-langs-light.svg" alt="Top Languages">
+</picture>
+
+<br>
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4F46E5,100:06B6D4&height=120&section=footer" alt="" width="100%">
 
 </div>
