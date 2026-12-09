@@ -77,7 +77,12 @@ I enjoy building web services end to end — from the database to the UI, and al
 
 <br>
 
-## 📊 Top Languages
+## 📊 GitHub Stats
+
+<img src="./profile/repos-public.svg" alt="Public Repos">
+<img src="./profile/repos-private.svg" alt="Private Repos">
+
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
