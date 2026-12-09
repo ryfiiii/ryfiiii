@@ -1,4 +1,4 @@
-name: Update Top Languages card
+name: Update profile cards
 
 on:
   schedule:
@@ -37,10 +37,27 @@ jobs:
           token: ${{ secrets.STATS_TOKEN }}
           fail_on_error: true
 
+      # 自分がオーナーのリポジトリ数を公開/非公開に分けて数え、バッジにする
+      # 失敗しても言語カードのコミットは続ける（前回のバッジが残る）
+      - name: Generate repository count badges
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          set -euo pipefail
+          visibilities=$(gh api --paginate "user/repos?affiliation=owner&per_page=100" --jq '.[].private')
+          public=$(grep -c '^false$' <<< "$visibilities" || true)
+          private=$(grep -c '^true$' <<< "$visibilities" || true)
+          echo "public=$public private=$private"
+          curl -fsSL -o /tmp/repos-public.svg "https://img.shields.io/badge/Public_Repos-${public}-4F46E5?style=for-the-badge&logo=github&logoColor=white"
+          curl -fsSL -o /tmp/repos-private.svg "https://img.shields.io/badge/Private_Repos-${private}-06B6D4?style=for-the-badge&logo=github&logoColor=white"
+          mv /tmp/repos-public.svg profile/repos-public.svg
+          mv /tmp/repos-private.svg profile/repos-private.svg
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/*.svg
-          git commit -m "chore: Top Languages カードを更新" || exit 0
+          git commit -m "chore: プロフィールのカードを更新" || exit 0
           git push
