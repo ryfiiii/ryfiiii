@@ -79,15 +79,15 @@ I enjoy building web services end to end — from the database to the UI, and al
 
 ## 📊 GitHub Stats
 
-<img src="./profile/repos-public.svg" alt="Public Repos">
-<img src="./profile/repos-private.svg" alt="Private Repos">
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
-  <img src="./profile/top-langs-light.svg" alt="Top Languages">
-</picture>
+<p>
+  <img src="./profile/repos-public.svg" alt="Public Repos">
+  <img src="./profile/repos-private.svg" alt="Private Repos">
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+    <img src="./profile/top-langs-light.svg" alt="Top Languages">
+  </picture>
+</p>
 
 <br>
 
